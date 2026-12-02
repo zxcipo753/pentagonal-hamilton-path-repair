@@ -1,0 +1,1 @@
+masks 0..7776 filter(corridor,F0,private,D,fewer,all): 0 11256 903960 0 0 17904 fewer: 0 0 0 all: 15436 2468 0

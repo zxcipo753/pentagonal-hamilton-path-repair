@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "Please cite the archived preprint and its verification materials."
+title: "Cycle-rank bounds for Hamilton path repair in pentagonal truncations"
+version: 1.27.0
+type: software
+date-released: 2026-12-02
+authors:
+  - family-names: Wu
+    given-names: Peiwei
+    orcid: https://orcid.org/0009-0008-3096-1669
+  - family-names: Peng
+    given-names: Qian
+    orcid: https://orcid.org/0009-0009-2486-2485
+contact:
+  - family-names: Peng
+    given-names: Qian
+    orcid: https://orcid.org/0009-0009-2486-2485
+doi: 10.5281/zenodo.24745836
+repository-code: https://github.com/zxcipo753/pentagonal-hamilton-path-repair
+license: CC-BY-4.0
+keywords:
+  - Hamilton path repair
+  - Pósa rotations
+  - Hamiltonian path reconfiguration
+  - pentagonal truncations
+  - cyclic Haar graphs
+  - cycle rank
+  - cubic graphs
+  - vertex-transitive graphs
+  - Lean 4
+  - edge exchange
+preferred-citation:
+  type: unpublished
+  title: "Cycle-rank bounds for Hamilton path repair in pentagonal truncations"
+  authors:
+    - family-names: Wu
+      given-names: Peiwei
+      orcid: https://orcid.org/0009-0008-3096-1669
+    - family-names: Peng
+      given-names: Qian
+      orcid: https://orcid.org/0009-0009-2486-2485
+  year: 2026
+  doi: 10.5281/zenodo.24745836
+  url: https://doi.org/10.5281/zenodo.24745836

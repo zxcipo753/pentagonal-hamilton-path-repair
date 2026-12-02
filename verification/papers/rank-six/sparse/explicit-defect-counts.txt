@@ -1,0 +1,5 @@
+0 1944 weak(rot/exc/miss) 16692 9548 1648  weak misses by corridor 1564 6 12 17 39 10  expanded(rot/exc/miss) 18878 1906 0 
+1944 3888 weak(rot/exc/miss) 15997 8267 1320  weak misses by corridor 1265 13 13 7 8 14  expanded(rot/exc/miss) 15640 860 0 
+3888 5832 weak(rot/exc/miss) 17038 7397 1389  weak misses by corridor 1257 35 24 19 21 33  expanded(rot/exc/miss) 16780 1472 0 
+5832 7776 weak(rot/exc/miss) 14368 13010 750  weak misses by corridor 749 1 0 0 0 0  expanded(rot/exc/miss) 8796 216 0 
+combined weak failures 5107, expanded 64548, rotations 60094, restricted exchange 4454, unresolved 0

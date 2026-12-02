@@ -1,0 +1,1 @@
+sparse 2 groups 360 orderings 1382400 both closed 547200 fixed filter 211040 0 332268 0 0 3892 retained 3892 plain-core hits 0 774 3118

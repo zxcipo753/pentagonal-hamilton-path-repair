@@ -1,0 +1,1 @@
+sparse 1 groups 1080 orderings 4147200 both closed 1779200 fixed filter 438448 0 1303296 0 0 37456 retained 37456 plain-core hits 0 15672 21784

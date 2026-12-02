@@ -1,0 +1,61 @@
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+CleanReplay passed
+'CleanReplay.all_certificates' depends on axioms: [propext, Lean.ofReduceBool]
+'CleanReplay.all_normalized_cores_covered' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+ContractedGate passed
+'CubicTrap.ContractedGate.ContractedWalk.lift' depends on axioms: [propext, Quot.sound]
+'CubicTrap.ContractedGate.exchange_same_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTrap.ContractedGate.exchange_neighbouring_ports' depends on axioms: [propext, Classical.choice, Quot.sound]
+CorridorTransfer passed
+'CubicTrap.CorridorTransfer.ports' depends on axioms: [propext, Quot.sound]
+'CubicTrap.CorridorTransfer.portFull' depends on axioms: [propext, Quot.sound]
+'CubicTrap.CorridorTransfer.fullPort' depends on axioms: [propext, Quot.sound]
+'CubicTrap.CorridorTransfer.fullFull' depends on axioms: [propext, Quot.sound]
+ExplicitReplay passed
+'ExplicitReplay.History.protocol' depends on axioms: [propext, Quot.sound]
+'ExplicitReplay.budget_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitReplay.accepted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ExplicitReplay.explicitDefect_verified' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'ExplicitReplay.sparseExample_verified' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+RemainingFive passed
+'RemainingFive.five_pairings_reconstructed' depends on axioms: [propext]
+'RemainingFive.exact_raw_input' does not depend on any axioms
+'RemainingFive.forty_distinct_rows' does not depend on any axioms
+'RemainingFive.period_three_impossible' depends on axioms: [propext]
+'RemainingFive.closed_case_count' depends on axioms: [propext]
+'RemainingFive.one_neighbour_configuration' depends on axioms: [propext]
+'RemainingFive.forty_rows_excluded' depends on axioms: [propext]
+SevenArcBudget passed
+'CubicTrap.PentagonFactor.CycleFlow.six_arc_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenLeafTurns passed
+'CubicTrap.PentagonFactor.CycleFlow.leaf_physical_toggle_steps' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CubicTrap.PentagonFactor.CycleFlow.leaf_gain_targets_shield' depends on axioms: [propext, Classical.choice, Quot.sound]
+SocketLift passed
+'CubicTrap.SocketLift.first_cell_2' depends on axioms: [propext, Quot.sound]
+'CubicTrap.SocketLift.first_cell_3' depends on axioms: [propext, Quot.sound]
+'CubicTrap.SocketLift.first_cell_4' depends on axioms: [propext, Quot.sound]
+'CubicTrap.SocketLift.first_cell_5' depends on axioms: [propext, Quot.sound]
+UnattainedShield passed
+'CubicTrap.HaarPentagon.rank_six_unattained_shield_repairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+EightExcluded passed
+'CubicTrap.HaarPentagon.rank_six_at_most_seven_all_primes' depends on axioms: [propext, Classical.choice, Quot.sound]
+RankSixSplit passed
+'CubicTrap.HaarPentagon.rank_six_split_or_repair' depends on axioms: [propext, Classical.choice, Quot.sound]
+LeafShieldGain passed
+'CubicTrap.PentagonFactor.ShieldPort.gain_into_shield_positive_weight' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SevenLeafGeometry passed
+'CubicTrap.HaarPentagon.seven_attained_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+SevenExcluded passed
+'CubicTrap.HaarPentagon.rank_six_failure_six_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+SixResidual passed
+'CubicTrap.HaarPentagon.rank_six_failure_residual_hexagon' depends on axioms: [propext, Classical.choice, Quot.sound]
+ComplementaryOpenings passed
+'CubicTrap.HaarPentagon.rank_six_complementary_openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+SixWeightProfile passed
+'CubicTrap.HaarPentagon.rank_six_failure_exact_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CubicTrap.HaarPentagon.rank_six_degree_at_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+All 17 supplement modules passed.

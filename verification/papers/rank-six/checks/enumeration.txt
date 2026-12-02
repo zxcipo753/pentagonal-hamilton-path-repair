@@ -1,0 +1,4 @@
+Nonsparse: 17,904 clean replay scripts and 64,548 expanded outcomes reproduced
+One sparse: layouts, repairs and residual table reproduced
+Two sparse: layouts, repairs and residual table reproduced
+Exceptional-prime check: all 40 residual rows in five cores excluded

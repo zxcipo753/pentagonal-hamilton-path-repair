@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cycle-rank bounds for Hamilton path repair in pentagonal truncations},
+pdfauthor={Peiwei Wu and Qian Peng},
+pdfsubject={Combinatorics and graph reconfiguration},
+pdfkeywords={Hamilton path, Posa rotation, cycle rank, pentagonal truncation, cyclic Haar graph}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\op}{\Omega}
+\title{Cycle-rank bounds for Hamilton path repair in pentagonal truncations}
+\author{\href{https://orcid.org/0009-0008-3096-1669}{Peiwei Wu}\qquad
+\href{https://orcid.org/0009-0009-2486-2485}{Qian Peng}\thanks{Corresponding author.}}
+\date{December 2, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a path that misses one vertex of a cubic graph be extended using
+endpoint rotations and a single two-edge exchange? We study prescribed paths in the
+pentagonal truncations of cyclic Haar graphs with five matching offsets
+forming a subgroup of prime-field units. For every reverse-normal path
+whose strict tail occupies a quotient subgraph of cycle rank at most six,
+rotations at either end and at most one exchange of at most two edges suffice.
+The rank bound is independent of the number of occupied pentagons.
+At rank six a putative obstruction has six attainable blocks on a cycle.
+Two ways around this cycle give complementary matching-edge sets. In the
+resulting pair of path orders, every corridor between the six blocks has
+the same connections at its ends. We prove that repairs lift through
+arbitrarily long corridors. A finite computation leaves forty cases, and
+the matching offsets exclude them all.
+\end{abstract}
+
+\section{The path to be repaired}
+
+A Hamilton cycle already gives a path through all vertices of a graph.
+But suppose a particular path through all but one vertex is prescribed.
+Which moves suffice to insert the omitted vertex starting from that path?
+A P\'osa rotation changes the endpoint of a path while preserving its
+vertex set~\cite{posa}. Even rotations at both ends can leave a nearly
+spanning path trapped in a Hamiltonian cubic Cayley
+graph~\cite{traps}. We allow one additional move that can change two
+edges simultaneously. The theorem below gives a sufficient condition
+for repair in an infinite family with known Hamilton cycles~\cite{tenprime}.
+
+\paragraph{The host.}
+Let $p\equiv1\pmod5$ be prime and let $r$ have order five in
+$\F_p^\times$. The bipartite graph with vertices $L_x,R_x$ for
+$x\in\F_p$ and edges $L_xR_{x+r^j}$, $j\in\mathbb Z/5\mathbb Z$, is
+our \emph{quotient}. Replace each vertex by a pentagon, or \emph{block},
+whose five vertices (its \emph{ports}) have cyclic order $0,1,2,3,4$.
+The edge with offset $r^j$ joins the two ports with label $j$.
+The resulting graph $G$ is cubic and has $10p$ vertices. We call its
+intra-block edges \emph{rim edges} and write $v^*$ for the unique matching
+neighbour of a port $v$. Following two different offsets in opposite
+directions moves the left address by a nonzero element of $\F_p$, so $G$
+is connected. Translation of addresses, multiplication by $r$ with a
+cyclic shift of labels, and the interchange $L_x\leftrightarrow R_{-x}$
+act transitively on its vertices.
+
+\begin{definition}[Starting path]\label{def:start}
+Let $h$ be the omitted vertex. Number the ports of its partner's block
+$F$ cyclically as $H_0,\ldots,H_4$ with $H_0=h^*$; call $F$ the
+\emph{shield}. Choose $f\in\{H_2,H_3\}$. Number the ports of the block
+$D$ of $f^*$ cyclically with $D_2=f^*$; call $D$ the \emph{gate}. These
+local numberings may run in either direction and need not agree with the
+global matching labels. A \emph{reverse-normal path} is a path
+\[
+                    P=K\,D_2D_3D_4\,R
+\]
+that visits every vertex except $h$ exactly once, where $K$ starts at
+$D_0$ and ends at $D_1$, and $R$ is nonempty.
+Its \emph{strict tail} is $R$. Let $O$ be the set of blocks that $R$
+visits, and let $J$ be the quotient subgraph \emph{induced} by $O$.
+\end{definition}
+
+The successive blocks along $R$ show that $J$ is connected. In
+particular its cycle rank $\beta=|E(J)|-|O|+1$ counts independent cycles.
+Every quotient edge between occupied blocks contributes to $\beta$,
+including edges that $R$ never traverses.
+
+\paragraph{Allowed moves.}
+From $v_0\ldots v_k$, a right rotation using the chord $v_jv_k$ with
+$j<k-1$ gives $v_0\ldots v_jv_kv_{k-1}\ldots v_{j+1}$.
+Reversing the ordering gives the corresponding left rotation.
+An \emph{exchange of size at most two} replaces a path by another path
+on the same vertices, removing at most two of its unoriented edges.
+The two paths have equal numbers of edges, so the same bound holds for
+insertions. A \emph{repair} consists of any number of rotations at either
+end, at most one such exchange, and further rotations at either end,
+until one endpoint is adjacent to $h$.
+
+\begin{theorem}\label{thm:main}
+In every graph $G$ defined above, each reverse-normal path with
+$\beta\le6$ admits a repair. Appending $h$ then gives a Hamilton path.
+\end{theorem}
+
+\paragraph{Why rank six is different.}
+Earlier work gave the same conclusion for $\beta\le5$~\cite{rankfive}.
+Its degree count rules out a six-cycle of attainable blocks at rank five.
+At rank six that six-cycle uses \emph{exactly} the available degree
+budget. This equality is the starting point here. First, following the
+free endpoint around the cycle in the two directions produces two orders
+of the same tail. Second, comparing those orders allows us to suppress
+paths of unrestricted length between the six blocks. Suppression is useful
+only if the resulting moves can be made in the original graph without
+spending a second exchange. Section~\ref{sec:corridors} proves this lifting
+step. Section~\ref{sec:finite} treats the finite configurations that remain.
+\section{Two openings on an attained hexagon}
+We give the reduction as a contradiction. The cases $\beta(J)\le5$ and
+$p=11$ follow from \cite{rankfive,exchange}, respectively. Hence assume
+$\beta(J)=6$, $p\ne11$, and that $P$ fails to repair. For these primes
+the bipartite quotient has no four-cycle \cite{rankfive}.
+On the rooted tail $T=D_4 R$, use rotations fixing $D_4$, with
+the shield--gate edge $fD_2$ absent at every step as in \cite{rankfive}. Let $S$ be the
+blocks attained by its free endpoint. A port is \emph{resident} if it belongs to the vertex set of $T$;
+a matching partner can be resident even when the matching edge is absent
+from the current path. Say an ordinary attained block
+(one other than the shield) is \emph{sparse} if all its ports occur in
+$T$ and at most three of their matching partners are resident, and \emph{saturated} if all five matching partners are resident. Write $Y$ for the block containing $D_4^*$. The vertex weights
+\[
+       w(C)=\deg_J(C)+{\bf1}_{C=Y}-2,\qquad
+       \sum_{C\in O}w(C)=2\beta(J)-1=11
+\]
+measure the matching choices available to rotations.
+
+\begin{lemma}\label{lem:hex}
+$S$ induces a chordless hexagon through $F$. It has $k$ sparse and $k$
+saturated vertices with $0\le k\le2$. The weights at $F$, at a sparse
+vertex, at a saturated vertex and at any other ordinary vertex of this
+hexagon are respectively $1,1,3,2$. Every other occupied block has weight
+zero. The rooted tail has two attainable orders ending at $f$ whose usage
+bits on the six sides are complementary.
+\end{lemma}
+\begin{proof}
+Here are the counting and rotation arguments behind the structural reduction.
+We use the departure and packing lemmas of \cite{rankfive}. A crossing
+between attained blocks toggles the matching edge crossed, with other
+matching edges preserved. Each ordinary block can depart to two distinct
+neighbours. A sparse block has two fixed departure ports, and both of their
+edges are absent on arrival. A nonsaturated ordinary block can prepare a
+departure which gains a matching edge.
+
+For clarity, if $s=|S|$ and $b$ counts the nonsparse sites (including
+$F$ if attained), the packing bounds give $s\ge6$, $b\ge3$,
+$s-b\le\binom b2$ and $s+b\le2\beta$. The pair bound assigns to
+each sparse site its two nonsparse departure blocks. Two equal pairs
+would form a quotient four-cycle. At $\beta=6$ these inequalities give
+$s\le8$: if $s\ge9$, then $b\le3$ and the pair bound gives $s\le6$. If $F$ is unvisited, writing $b$
+for the number of nonsparse sites gives $|S|+b+2\le12$ and
+$|S|\le b+\binom b2$. Thus the attained graph is a chordless hexagon
+containing a sparse site. Traversing the cycle from that site toggles
+each of its own two incident edges, whereas both must be absent at both
+arrivals. If $|S|=8$, the packing bounds force four sparse sites and four
+nonsparse sites. The former have four distinct pairs of nonsparse
+destinations, each pair on a single shore. Thus all four nonsparse sites
+are on the same shore. A gain from any of the three ordinary nonsparse
+sites would arrive at a sparse site, which cannot reverse a gain. These
+three sites are therefore saturated. Together with the four sparse sites
+they demand weight at least $3\cdot3+4=13$.
+
+For $|S|=7$, the hexagon has one leaf, necessarily $F$. Its attachment
+$U$ has three crossing ports, so is nonsparse. Label the hexagon cyclically
+from $U$ as site 0. At an arrival at site 1 write $x_0,\ldots,x_5$ for
+the side bits in cyclic order, side $j$ joining $j$ to $j+1$ modulo 6.
+Follow the arc from 1 through 5. Set $q_0=x_0$ and $q_j=1-x_j$ for
+$1\le j\le5$. The arrival test gives
+\[
+                  w(j)\ge 2+q_{j-1}-q_j \quad (1\le j\le5).
+\]
+A drop requires a saturated site because both side edges are present, and
+weight one requires a rise because a sparse site has both absent. Summing
+and using $w(U)\ge2$ forces $w(U)=2$, $w(F)=0$ and $x_0=x_5=0$.
+Taking the reverse arc transfers the same constraint to arrivals at site
+5. A gain from $U$ to either cycle neighbour now violates its arrival
+constraint. A gain to $F$ requires all three of its shield partners
+resident, giving $w(F)\ge1$. This excludes the leaf.
+
+The six-site case contains $F$. Three sparse sites would alternate and
+would give $F$ two sparse neighbours, excluded by the shield-neighbour
+lemma of \cite{rankfive}. Here is how equality determines the weights. Follow the
+long arc from site 1 to $F$ as above. At the two final arrivals the
+used shield-side pairs are $(1-x_0,x_5)$ and $(x_0,1-x_5)$.
+The shield arrival patterns are comparable by inclusion~\cite{rankfive},
+so $q_0=q_5$. Each sparse site gives a rise in
+$q_0,\ldots,q_5$ and each fall requires a saturated site. There
+are equally many rises and falls. Hence the number of saturated
+sites is at least the number of sparse sites. At the two arrivals
+the shield's used sets differ, forcing $w(F)\ge1$. Relative to
+baseline two at each of the five ordinary sites, sparse sites can
+save one unit each and saturated sites cost at least one extra.
+These bounds already consume all eleven units. Equality forces the
+stated profile, including zero weight away from the hexagon. The full path-level
+implications are proved in the Lean modules \texttt{SixResidual} and
+\texttt{SixWeightProfile} \cite{source}.
+
+Label $F$ as site 0. From the same attainable order at site 1, follow each
+of the two arcs to $F$. The arcs partition the six sides and each crossing
+toggles its own bit. At either arrival the shield signature permits a
+matching-preserving change of the tip to $f$. Hence the resulting orders
+have opposite bits at every side.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1mm}
+\begin{picture}(78,31)
+\put(8,15){\circle*{1.5}}\put(23,26){\circle*{1.5}}
+\put(51,26){\circle*{1.5}}\put(66,15){\circle*{1.5}}
+\put(51,4){\circle*{1.5}}\put(23,4){\circle*{1.5}}
+\linethickness{0.8pt}\qbezier(8,15)(15.5,20.5)(23,26)
+\linethickness{0.35pt}\qbezier(23,26)(37,26)(51,26)
+\qbezier(51,26)(58.5,20.5)(66,15)
+\qbezier(66,15)(58.5,9.5)(51,4)
+\qbezier(51,4)(37,4)(23,4)
+\qbezier(23,4)(15.5,9.5)(8,15)
+\put(2,15){\makebox(0,0){$F$}}\put(23,29){\makebox(0,0){$B_1$}}
+\put(51,29){\makebox(0,0){$B_2$}}\put(72,15){\makebox(0,0){$B_3$}}
+\put(51,1){\makebox(0,0){$B_4$}}\put(23,1){\makebox(0,0){$B_5$}}
+\end{picture}
+\caption{The two openings start with the same order at $B_1$. One uses
+the single side $B_1F$; the other uses the five remaining sides.
+Exactly one of the two routes toggles each matching edge of the hexagon.}
+\label{fig:hex}
+\end{figure}
+
+The varying ports at the shield are $H_1,H_4$, and their bits coincide
+at each opening. Choose the opening in which both are zero. After reflecting
+the local coordinates if necessary, take $f=H_2$. Both orders, preceded by
+$D_2D_3$, close to a tail cycle $B$ via $fD_2$. The complementary prefix
+$K$ closes via $D_0D_1$ to a cycle $A$. A prefix of only two vertices would leave every block except $D$
+occupied. In that case $J$ would have $2p-1$ vertices and $5p-5$
+edges, giving $\beta=3p-3>6$.
+The cycles $A,B$ span $G-h$ and have an initial bridge $D_1D_2$.
+The adjacent prefix openings allow rotations to use $D_0D_4$ as bridge
+as well. The gate bridge change is given in the double-cycle construction
+in \cite{source}.
+
+\section{Six corridors of arbitrary length}\label{sec:corridors}
+Call the six blocks of $S$ \emph{marked}. A corridor in the proof is a
+path in the augmented \emph{quotient}; a run is an interval of
+consecutive \emph{vertices} in one pentagon along an opened tail cycle.
+We first derive the corridors and then explain how to simulate path moves
+inside their runs.
+$Y$ and $F$ are distinct neighbours of $D$ on the same shore. If $Y$
+were on the hexagon they would also share a neighbour there, giving a
+four-cycle. Adjoin to $J$ the vertex $D$ and just the edges $DY,DF$.
+Now each unmarked block (outside the hexagon) and $D$ has degree two.
+At each block visited by $B$ a positive even number of matching edges is
+used. Hence both edges at any unmarked block are used. Every non-side edge has a degree-two endpoint, since there is
+no chord between marks and the quotient is simple. Hence all non-side
+edges of this augmented quotient are used in both tail cycles.
+
+The block of $h$ cannot be marked, since a marked neighbour at $H_0$
+would be a side, whose port at $F$ is 1 or 4. If it were unmarked and
+occupied, the forced matching edge $H_0h$ would visit $h$.
+All five ports of each marked block occur in the tail by the attained-block
+lemma. There are respectively one, three and two exterior matching ports
+at a sparse, saturated and remaining marked block, including the shield's
+edge $fD_2$. Thus twelve exterior ports pair into six \emph{corridors}.
+A corridor can return to its starting block. Every ordinary corridor
+contains an unmarked block, and the gate corridor starts at $f$, passes
+through $D$ and $Y$, and continues to a mark.
+
+The side bits obey an odd parity at precisely the sparse and saturated
+marks. Their two possible global masks are complementary. A saturated
+mark has two runs of lengths two and three, since a single port cannot
+use two matching edges. For a fixed mask write $s_j$ for matching-edge
+usage and $u_j$ for usage of the rim edge $j,j+1$. At port $j$,
+\[
+                u_{j-1}+u_j=d_j-s_j ,
+\]
+where $d_j=2$ for present ports and zero for the others. Two solutions
+differ by alternating signs around an odd cycle, so agree. The forced
+exteriors and these equations on unmarked blocks show that both openings
+use the same corridor pairing.
+
+\paragraph{What contraction does to a rotation.}
+For the search, represent an opened prefix cycle $A$ by one auxiliary
+vertex $\op$. A contact with $\op$ denotes a physical edge to some
+vertex of $A$. The remaining word is the tail, anchored at its first
+vertex. A pivot within this word gives an ordinary rotation. A pivot at
+$\op$ reverses the entire word; two physical rotations suffice.
+Indeed, write the lifted path as
+\[
+  a_0\ldots a_m\mid b_0\ldots b_t ,
+\]
+where $a_ma_0$ closes the prefix cycle. If the new contact is $b_ta_j$,
+rotate the right endpoint about $a_j$. The resulting ordering is
+$a_0\ldots a_j\; b_t\ldots b_0\;a_m\ldots a_{j+1}$. Rotate the
+left endpoint about $a_m$ using $a_0a_m$. Up to reversal the prefix
+is now $a_{j+1}\ldots a_m a_0\ldots a_j$ and the tail is
+$b_t\ldots b_0$, as required. The contact vertex $a_j$ is different
+from $a_m$, since the latter already uses its two cycle edges and its
+bridge to $b_0$. This argument works after any number of earlier flips.
+
+Each unmarked block on a corridor contributes one rim run. With one
+entry and one exit there are two, three, four or five vertices in the
+run. For a partial run both endpoints have an unused rim edge to $A$.
+An interior port has an unused matching edge to $A$, subject to the
+gate exception below. In a full pentagon the unused rim edge joins the
+two ends and all three interior ports have matching contacts, again
+subject to that exception. Indeed the augmented quotient accounts for
+all edges between occupied blocks, and the hole block lies outside it.
+The only other tail vertices available for an unused matching edge
+belong to $D$. The two used matching edges at $D$ meet $D_2$ and $D_4$,
+leaving only $D_3$ to consider.
+\begin{lemma}\label{lem:lift}
+A stretch of such normal runs can be replaced in a search by one vertex
+with two boundary edges and one root contact. Its rotations lift. An exchange
+of size at most two also lifts at the same cost provided it preserves the
+first tail vertex and, if that vertex represents a run, its exit edge.
+\end{lemma}
+\begin{proof}
+First replace one virtual vertex by a single run $0,\ldots,m-1$ with
+neighbours $a$ on the left and $b$ on the right. An interior visit uses
+the long path in the needed orientation. At the anchored (first) vertex
+use the long path when $m<5$. For a full block with exit to $a$ use
+$1,2,3,4,0$ and with exit to $b$ use $3,2,1,0,4$. The start is a root
+contact in both cases. At a free endpoint we may use the long opening or
+the contact opening, which in a full block differ by one tip rotation.
+
+A cut next to the run can now use its long opening. A flip at $\op$
+uses its contact opening and yields the appropriate anchored opening
+when the tail is reversed. An interior virtual vertex uses both of its
+boundary edges, so cannot serve as a nontrivial pivot from the free end.
+The remaining case is a pivot at the first tail vertex, initially exiting
+to $a$, with free tip $b$. The following successive pivots switch the
+exit to $b$ and reverse the entire exterior word from $a$ to $b$.
+\[
+\begin{array}{c|l}
+ m & \text{pivots in order}\\ \hline
+ 2 &1,\op,0\\
+ 3 &2,\op,1,\op,0\\
+ 4 &3,\op,2,\op,1,\op,0\\
+ 5 &4,1,\op,2,\op,3,0
+\end{array}
+\]
+These are path identities for an arbitrary exterior word, checked in
+\texttt{SocketLift}. Reflection gives the other orientation.
+Repeated replacement by a two-vertex contacted path creates any desired
+chain of contacted vertices. Substituting physical runs then lifts a
+whole stretch.
+
+Immediately before an exchange put each free cell in its long opening.
+Both path orders can use the same internal unoriented edges for every
+nonanchored cell, even if its orientation reverses. The anchored cell
+retains its exit, so its cap and actual bridge are unchanged. The prefix
+opening is unchanged as well. Thus every changed edge corresponds to one
+physical edge, and the same argument applies at each stage of substitution.
+\end{proof}
+
+The possible exceptional contact is the matching edge from $D_3$ to an
+internal port of an unmarked run. The square-free quotient prevents a
+second marked neighbour of $D$ on the shield shore of the hexagon. If the
+edge remains in the tail, we retain its actual run and chord. The length
+is three, four or five. The calculation allows every interior position
+and optional stretches of normal runs on either side. On the first
+corridor a normal piece precedes the defect, since $Y$ already meets
+$D$ through $D_4$. A coarser test may leave the defective corridor
+\emph{opaque}, using neither a root contact there nor a contact at $D_3$.
+Such a cell cannot become the anchored tail vertex. Both starting
+openings have a physical gate vertex first, and a flip placing the
+free cell first would require a contact there. Exchanges fix the first
+vertex. The opaque path can therefore always be expanded in its long
+opening in either orientation.
+
+\section{Enumeration and arithmetic exclusion}\label{sec:finite}
+We describe the finite proof in enough detail to specify its input and its
+acceptance test. The source archive includes the detailed tables and a
+driver that regenerates them from the definitions \cite{source}.
+In the absence of sparse sites all six side bits are zero in the chosen
+opening. With the shield fixed there are $5!6^5=933\,120$ labelled layouts.
+Protected rotations dispose of $915\,216$ layouts. In the clean model the
+remaining $17\,904$ repair, including $2\,468$ requiring the exchange
+in the scripts found. Testing each remaining layout with a designated
+opaque corridor gives $107\,424$ pairs, of which $102\,317$ repair in
+this smaller model. The remainder expand into $64\,548$ cases, all repaired.
+
+For $k=1,2$, choose the sparse and the equally numerous saturated sites.
+By local dihedral symmetry at each ordinary site the left side port can
+be fixed at 0 and the right at 1 or 2. Try each allowed exterior subset
+and solve the rim equations under both side masks. Retain exactly six path
+pieces ending at exterior ports, with no separate cycle. In the chosen
+opening fix the shield piece from port 3 to port 2. Ordering and orienting
+the other five pieces lists all pairings closing this opening to one
+cycle. Require the other opening also to close to one cycle. Table~\ref{tab:counts}
+records the counts with multiplicity of these normalized descriptions.
+\begin{table}[h!]
+\centering\small
+\begin{tabular}{lrr}\toprule
+Stage & One sparse site & Two sparse sites\\ \midrule
+Local patterns &1,080&360\\
+Oriented orders &4,147,200&1,382,400\\
+Both openings close &1,779,200&547,200\\
+Remain after protected rotations &37,456&3,892\\
+Repair with all corridors opaque &15,672&774\\
+Pass to contact tests &21,784&3,118\\ \bottomrule
+\end{tabular}
+\caption{Sparse configurations before the searches using prefix contacts.}
+\label{tab:counts}
+\end{table}
+
+For example, the $4,147,200$ orders in the first column are
+$1,080\cdot5!\cdot2^5$. Keeping oriented descriptions with
+multiplicity avoids any need for an isomorphism test.
+
+The protected-root test can stop at $H_0$, at an ordinary exterior contact,
+or on reaching an unmarked block. At $H_0$ there is an immediate extension.
+At an ordinary contact the exposed port has a matching neighbour
+outside the rooted tail, and their edge differs from $fD_2$. The
+resulting usable growth step gives repair of the original path by the
+protected-tail contact lemma (\texttt{adverse\_tail\_contact}
+in \texttt{AdverseStrictTail},~\cite{exchange}). Reaching an unmarked
+block contradicts the definition of $S$. Up to the first stop an internal corridor
+token has both boundary edges in use and cannot supply a nontrivial
+pivot from the tip. For the remaining layouts the search tries clean
+corridors and a designated defective corridor. Starting from an available
+gate opening, it computes the rotation orbit, tries the reconnections of
+up to three intervals after at most two cuts, and follows rotations again.
+A successful exchange preserves the vertex set, the first vertex and
+the required first exit of Lemma~\ref{lem:lift}. A script reaching $H_0$
+exposes an edge to $h$. Failure in the opaque model triggers expansion
+of the affected run as described above.
+
+There remain two clean and 38 expanded cases, on five distinct marked
+cores. For $p\notin\{11,31,41,61\}$ the opposite sides of every quotient
+hexagon have equal colours by the cyclotomic calculation of \cite{rankfive}.
+None of the five cores has a compatible sequence of adjacent and
+nonadjacent turns. For $31,41,61$ the final calculation tries all four
+multipliers, the local port orientations compatible with the shield, and
+both gate orientations. Translation fixes the shield address. Interchanging
+shores and negating addresses fixes its shore. Moving the colour origin
+rescales addresses, and reflection exchanges $r$ with its inverse.
+For each assignment the exterior ports determine their first neighbouring
+blocks. Sixteen assignments survive closure and the gate conditions.
+Fifteen violate a required neighbour, degree or corridor pairing.
+One can see the arithmetic behind the test directly. For a word of
+hexagon side colours $c_0,\ldots,c_5$, closing at the starting address
+requires $\sum_{j=0}^5(-1)^j r^{c_j}=0$ in $\F_p$. This fixes the six
+addresses by partial sums once the first address and shore are chosen.
+The matching neighbour at each exterior port is then fixed as well.
+The last surviving assignment has $p=31$, $r=2$ and colour word
+$(4,1,2,0,4,1)$. In fact the hexagon is
+\[
+ L_0,\ R_{16},\ L_{14},\ R_{18},\ L_{17},\ R_2,\ L_0,
+\]
+as one verifies by adding and subtracting successive powers of $2$
+modulo 31. Its gate is $R_4$. The surviving gate orientation has
+global colour 1 at $D_3$, so the defective block is $L_{4-2}=L_2$.
+Both residual rows require that block to follow $B_2=L_{14}$ directly
+on its corridor. There is no edge between two left-hand blocks. Every possible failure has been excluded,
+which proves Theorem~\ref{thm:main}.
+
+\section{Verification and sources}
+From the repository in~\cite{source}, run
+\begin{quote}\small\ttfamily
+cd verification\\
+python3 -B papers/rank-six/verify\_rank\_six.py
+\end{quote}
+with Python 3.9 or later and a C++17 compiler. The driver regenerates the
+layouts, the rotation and exchange tables, and the exceptional-prime
+checks. The release documents which components are verified independently
+in Lean 4. These include the physical six-block reduction, complementary
+openings, the nonsparse clean cover, local rotation identities and the
+arithmetic exclusion on the residual input. For the Lean components use
+the pinned Lean~4.19.0 toolchain and the separate driver
+\texttt{papers/rank-six/verify\_lean.py}. The written proof supplies
+the passage from an arbitrary original path to the enumerated layouts
+and the lifting argument through arbitrary corridors. The sparse searches
+and the full defective-corridor enumeration are checked by executable
+programs. Together these steps constitute the computer-assisted proof
+of Theorem~\ref{thm:main}. A repair theorem uniform in both $p$ and the strict-tail cycle rank
+remains open.
+
+\paragraph{Author contributions and use of AI.}
+Peiwei Wu and Qian Peng pursued the rank-six repair question arising from
+their previous rank-five work. They used Codex to develop the mathematical
+reductions, implement the finite searches, write and test the Lean
+components, and draft and revise the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{posa} L. P\'osa, Hamiltonian circuits in random graphs,
+\emph{Discrete Math.} \textbf{14} (1976), 359--364.
+\bibitem{tenprime} H. Chen, J. Li and H. Yu, Hamilton cycles in
+vertex-transitive graphs of order $10p$, 2025.
+\href{https://arxiv.org/abs/2506.19888}{arXiv:2506.19888}.
+\bibitem{traps} P. Wu and Q. Peng, Two-ended P\'osa rotations can get
+stuck in cubic Cayley graphs, 2026.
+\href{https://doi.org/10.5281/zenodo.24621624}{doi:10.5281/zenodo.24621624}.
+\bibitem{rankfive} P. Wu and Q. Peng, Cycle-rank bounds for Hamilton path
+repair in pentagonal truncations, earlier version (2026).
+\href{https://doi.org/10.5281/zenodo.24647606}{doi:10.5281/zenodo.24647606}.
+\bibitem{exchange} P. Wu and Q. Peng, Linear edge-exchange cost after
+P\'osa rotations in cubic Cayley graphs, version 1.24.0 (2026).
+\href{https://doi.org/10.5281/zenodo.24641886}{doi:10.5281/zenodo.24641886}.
+\bibitem{source} P. Wu and Q. Peng, Rank-six repair: proof account,
+reproduction driver, source and tables (2026).
+\href{https://github.com/zxcipo753/pentagonal-hamilton-path-repair}{Code and proof files}.
+\href{https://doi.org/10.5281/zenodo.24745836}{Archived manuscript and supplement}.
+Earlier version of this work:
+\href{https://doi.org/10.5281/zenodo.24744296}{version 1.26.0}.
+\end{thebibliography}
+\end{document}
